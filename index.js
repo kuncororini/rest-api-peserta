@@ -5,9 +5,6 @@ require('dotenv').config()
 const app = express()
 app.use(express.json())
 
-// ==============================
-// GET semua peserta
-// ==============================
 app.get('/api/peserta', async (req, res) => {
   try {
     const result = await pool.query(
@@ -22,9 +19,6 @@ app.get('/api/peserta', async (req, res) => {
   }
 })
 
-// ==============================
-// GET peserta by ID
-// ==============================
 app.get('/api/peserta/:id', async (req, res) => {
   try {
     const { id } = req.params
@@ -43,9 +37,6 @@ app.get('/api/peserta/:id', async (req, res) => {
   }
 })
 
-// ==============================
-// POST buat peserta baru
-// ==============================
 app.post('/api/peserta', async (req, res) => {
   try {
     const { nama, email, nomor_telepon, asal_instansi } = req.body
@@ -63,9 +54,6 @@ app.post('/api/peserta', async (req, res) => {
   }
 })
 
-// ==============================
-// PUT update peserta by ID
-// ==============================
 app.put('/api/peserta/:id', async (req, res) => {
   try {
     const { id } = req.params
@@ -88,9 +76,6 @@ app.put('/api/peserta/:id', async (req, res) => {
   }
 })
 
-// ==============================
-// DELETE peserta by ID
-// ==============================
 app.delete('/api/peserta/:id', async (req, res) => {
   try {
     const { id } = req.params
@@ -109,9 +94,6 @@ app.delete('/api/peserta/:id', async (req, res) => {
   }
 })
 
-// ==============================
-// Jalankan server
-// ==============================
 const PORT = process.env.PORT || 5000
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`)
